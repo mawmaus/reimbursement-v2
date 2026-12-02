@@ -1,11 +1,12 @@
 'use strict';
-// One-off: rename "Showroom" → "Experience Center" in the portal's own names.
+// One-off: rename "Showroom" → "Experience Center" in the portal's own names,
+// INDONESIA ONLY. Other regions keep "Showroom".
 //   node scripts/rename-showroom.js          (dry run — shows what would change)
 //   node scripts/rename-showroom.js --apply  (writes, in one transaction)
 //
-// Changes: expense-type catalog names, the expense_type copied onto past claims
-// and claim lines (so filters/reports match the catalog), Bases names and the
-// base_name mirrored onto accounts.
+// Changes: Indonesia's expense-type catalog names and the expense_type copied
+// onto Indonesian claims and claim lines (so filters/reports match the catalog).
+// Indonesian bases already say "Experience Center"; KL Showroom (Malaysia) stays.
 // Leaves alone: text people typed (descriptions, comments, job categories),
 // receipt file names, drafts, and customer-site names (customers' own names).
 const fs = require('fs');
@@ -25,31 +26,31 @@ try {
   }
 } catch { /* rely on real env */ }
 
+// [table, column, WHERE clause restricting the rows to Indonesia]
 const TARGETS = [
-  ['expense_types', 'name'],
-  ['claims', 'expense_type'],
-  ['claim_lines', 'expense_type'],
-  ['bases', 'name'],
-  ['users', 'base_name'],
+  ['expense_types', 'name', `region = 'Indonesia'`],
+  ['claims', 'expense_type', `region = 'Indonesia'`],
+  ['claim_lines', 'expense_type', `claim_id IN (SELECT id FROM claims WHERE region = 'Indonesia')`],
 ];
 const NEW = "regexp_replace(%c, 'show\\s*room', 'Experience Center', 'gi')";
+const MATCH = "~* 'show\\s*room'";
 
 async function main() {
   if (!process.env.DATABASE_URL) { console.error('Set DATABASE_URL first.'); process.exit(1); }
   const sql = neon(process.env.DATABASE_URL);
   const apply = process.argv.includes('--apply');
 
-  for (const [t, c] of TARGETS) {
+  for (const [t, c, scope] of TARGETS) {
     const rows = await sql.query(
       `SELECT "${c}" AS old, ${NEW.replace('%c', `"${c}"`)} AS new, count(*)::int AS n
-         FROM "${t}" WHERE "${c}" ~* 'show\\s*room' GROUP BY 1, 2 ORDER BY 1`);
+         FROM "${t}" WHERE "${c}" ${MATCH} AND ${scope} GROUP BY 1, 2 ORDER BY 1`);
     for (const r of rows) console.log(`${t}.${c}: "${r.old}" → "${r.new}" (${r.n} rows)`);
   }
 
   if (!apply) { console.log('\nDry run. Re-run with --apply to write.'); return; }
 
-  const res = await sql.transaction(TARGETS.map(([t, c]) => sql.query(
-    `UPDATE "${t}" SET "${c}" = ${NEW.replace('%c', `"${c}"`)} WHERE "${c}" ~* 'show\\s*room'`)));
+  const res = await sql.transaction(TARGETS.map(([t, c, scope]) => sql.query(
+    `UPDATE "${t}" SET "${c}" = ${NEW.replace('%c', `"${c}"`)} WHERE "${c}" ${MATCH} AND ${scope}`)));
   console.log('\nApplied.', res.length, 'statements committed.');
 }
 
