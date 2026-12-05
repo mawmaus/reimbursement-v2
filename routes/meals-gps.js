@@ -27,7 +27,7 @@ const { claimDateViolation, carriedLineDates } = require('../lib/claim-window');
 const { liveDateChange, dateChangeGranted, consumeDateChange } = require('../lib/date-changes');
 const { logMealHistory } = require('../lib/documents');
 const {
-  mealGpsRules, mealGpsMap, mealGpsEnabled, mayRaiseGps, baseView, normaliseGpsLines, datesTakenElsewhere, loadBase, loadRegionSites
+  MIN_KM_RANGE, mealGpsRules, mealGpsMap, mealGpsEnabled, mayRaiseGps, baseView, normaliseGpsLines, datesTakenElsewhere, loadBase, loadRegionSites
 } = require('../lib/meal-gps');
 
 const router = express.Router();
@@ -264,6 +264,14 @@ router.put('/api/meal-gps-settings', requireAuth, requireCap('manage_settings'),
   const current = byRegion[region] || {};
   const next = { ...current };
   if (Object.hasOwn(b, 'enabled')) next.enabled = b.enabled === true;
+  if (Object.hasOwn(b, 'minKm')) {
+    // Whole or one-decimal kilometres, straight line from the base.
+    const km = Math.round(Number(String(b.minKm).replace(',', '.')) * 10) / 10;
+    if (!Number.isFinite(km) || km < MIN_KM_RANGE.min || km > MIN_KM_RANGE.max) {
+      return res.status(400).json({ error: 'Enter a radius from 1 to 500 km' });
+    }
+    next.minKm = km;
+  }
   if (Object.hasOwn(b, 'inTownCap')) {
     const cap = parseAmountToCents(b.inTownCap);
     if (!Number.isSafeInteger(cap) || cap <= 0) return res.status(400).json({ error: 'Enter a positive amount' });

@@ -702,11 +702,14 @@ async function renderMealGpsTab() {
         <div class="ws-card-label">${esc(t('Rules'))}</div>
         ${radiusNoteHtml(r.minKm)}
         <form id="mgsCapForm" class="mgs-caps">
+          <label class="mgs-cap-field mgs-km-field"><span>${esc(t('In-town radius'))}</span>
+            <span class="mgs-cap-input mgs-km-input"><input class="input" id="mgsKm" inputmode="decimal" autocomplete="off" required value="${esc(String(r.minKm || 30))}" aria-describedby="mgsKmHint" /><span class="mgs-cur">km</span></span></label>
           <label class="mgs-cap-field"><span>${esc(t('In-town daily limit'))}</span>
             <span class="mgs-cap-input"><span class="mgs-cur">${esc(cur)}</span><input class="input" id="mgsCap" inputmode="numeric" autocomplete="off" required value="${esc(groupAmount(String(Math.round(r.inTownCapCents / 100))))}" /></span></label>
           <label class="mgs-cap-field"><span>${esc(t('Out-of-town daily limit'))}</span>
             <span class="mgs-cap-input"><span class="mgs-cur">${esc(cur)}</span><input class="input" id="mgsOutCap" inputmode="numeric" autocomplete="off" required value="${esc(groupAmount(String(Math.round(r.outOfTownCapCents / 100))))}" /></span></label>
           <button type="submit" class="btn btn-primary" id="mgsCapSave">${esc(t('Save'))}</button>
+          <p class="mgs-km-hint" id="mgsKmHint">${esc(t('A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.'))}</p>
         </form>
         <ul class="mgs-rules">
           <li>${withRadius(t('In town, within {min} km {radius}: not claimable', { min: r.minKm }))}</li>
@@ -729,15 +732,16 @@ async function renderMealGpsTab() {
     const inp = $(id);
     inp.addEventListener('input', () => { inp.value = groupAmount(inp.value.replace(/D/g, '')); });
   }
+  $('#mgsKm').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/[^0-9.,]/g, ''); });
   $('#mgsCapForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('#mgsCapSave'); btn.disabled = true;
     const err = $('#mgsErr'); err.hidden = true;
     try {
       const amt = (sel) => mealAmount($(sel).value);
-      const res = await api('/meal-gps-settings', { method: 'PUT', body: JSON.stringify({ inTownCap: amt('#mgsCap'), outOfTownCap: amt('#mgsOutCap'), ...(region ? { region } : {}) }) });
+      const res = await api('/meal-gps-settings', { method: 'PUT', body: JSON.stringify({ minKm: $('#mgsKm').value.trim(), inTownCap: amt('#mgsCap'), outOfTownCap: amt('#mgsOutCap'), ...(region ? { region } : {}) }) });
       if (!region || region === state.user.region) state.user.meal_gps = { ...state.user.meal_gps, rules: res.rules };
-      toast(t('Meal allowance amounts saved'));
+      toast(t('GPS meal allowance rules saved'));
       renderMealGpsTab();
     } catch (ex) { err.textContent = ex.message; err.hidden = false; btn.disabled = false; }
   });

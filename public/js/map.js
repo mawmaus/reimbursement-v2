@@ -175,8 +175,11 @@ async function openBasesMap() {
   catch (ex) { const m = $('#bmMap'); if (m) m.innerHTML = `<p class="map-msg">${esc(ex.message)}</p>`; return; }
   const el = $('#bmMap');
   if (!el) return;
-  const km = data.min_km || 30;
+  // Each region sets its own radius (Settings → GPS meal allowance); the viewer's
+  // own base and its customer-site distances use their region's.
+  const km = (state.user && state.user.meal_gps && state.user.meal_gps.rules && state.user.meal_gps.rules.minKm) || data.min_km || 30;
   const bases = data.bases || [];
+  const kmOf = (b) => b.min_km || km;
   const mine = state.user && state.user.meal_gps && state.user.meal_gps.base;
   const isMine = (b) => !!mine && Math.abs(b.lat - mine.lat) < 1e-6 && Math.abs(b.lng - mine.lng) < 1e-6;
   // A location typed onto the account (not one from the list) still gets drawn.
@@ -185,12 +188,15 @@ async function openBasesMap() {
   shown.sort((a, b) => (isMine(b) - isMine(a)) || String(a.region).localeCompare(String(b.region)) || a.name.localeCompare(b.name));
   const regions = new Set(shown.map(b => b.region).filter(Boolean));
   $('#bmSub').textContent = shown.length === 1 ? t('1 base') : t('{n} bases', { n: shown.length });
-  $('#bmKey').innerHTML = `<span class="map-key-ring" aria-hidden="true"></span>${esc(t('Each ring is the {km} km straight-line radius around a base — in-town meals inside it can’t be claimed.', { km }))}`
+  const radii = new Set(shown.map(kmOf));
+  $('#bmKey').innerHTML = `<span class="map-key-ring" aria-hidden="true"></span>${esc(radii.size > 1
+    ? t('Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.')
+    : t('Each ring is the {km} km straight-line radius around a base — in-town meals inside it can’t be claimed.', { km: radii.size ? [...radii][0] : km }))}`
     + (sites.length ? ` <span class="map-key-site" aria-hidden="true"></span>${esc(t('Customer sites ({n})', { n: sites.length }))}` : '');
   const basesHtml = shown.length ? shown.map(b => `
     <button type="button" class="bm-row${isMine(b) ? ' mine' : ''}" data-b="${esc(String(b.id))}">
       <span class="bm-ic" aria-hidden="true">🏢</span>
-      <span class="bm-main"><b>${esc(b.name)}</b><small>${esc([regions.size > 1 ? b.region : '', `${b.lat}, ${b.lng}`].filter(Boolean).join(' · '))}</small></span>
+      <span class="bm-main"><b>${esc(b.name)}</b><small>${esc([regions.size > 1 ? b.region : '', radii.size > 1 ? t('{km} km radius', { km: kmOf(b) }) : '', `${b.lat}, ${b.lng}`].filter(Boolean).join(' · '))}</small></span>
       ${isMine(b) ? `<span class="bm-tag">${esc(t('Your base'))}</span>` : ''}
     </button>`).join('')
     : `<p class="bs-empty">${esc(t('No bases have been set up yet.'))}</p>`;
@@ -199,7 +205,7 @@ async function openBasesMap() {
   if (!map) return;
   const drawn = new Map();
   for (const b of shown) {
-    drawn.set(String(b.id), mapBase(map, b, km, {
+    drawn.set(String(b.id), mapBase(map, b, kmOf(b), {
       popup: `<b>${esc(b.name)}</b>${isMine(b) ? ` · ${esc(t('Your base'))}` : ''}<br><span class="map-ll">${esc(`${b.lat}, ${b.lng}`)}</span><br><a href="https://www.google.com/maps?q=${encodeURIComponent(b.lat + ',' + b.lng)}" target="_blank" rel="noopener">${esc(t('Open in Maps'))}</a>`
     }));
   }

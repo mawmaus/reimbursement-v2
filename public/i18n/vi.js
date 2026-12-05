@@ -1845,5 +1845,11 @@ I18N.addDict('vi', {
   "Type a street, area or landmark and press Search — or paste a Google Maps link or coordinates to jump straight there.": "Nhập tên đường, khu vực hoặc địa danh rồi nhấn Tìm — hoặc dán liên kết Google Maps hay tọa độ để đến thẳng đó.",
   "The pin’s coordinates and how far it is from the base, in a straight line.": "Tọa độ của ghim và khoảng cách đến cơ sở, theo đường thẳng.",
   "The DB number, if the customer has one, and the name you know them by.": "Số DB, nếu khách hàng có, và tên bạn thường gọi.",
-  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Địa điểm do kỹ thuật viên đăng ký vẫn ở trạng thái “Chưa xác minh” cho đến khi quản lý kiểm tra ghim — trước đó yêu cầu không thể được phê duyệt."
+  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Địa điểm do kỹ thuật viên đăng ký vẫn ở trạng thái “Chưa xác minh” cho đến khi quản lý kiểm tra ghim — trước đó yêu cầu không thể được phê duyệt.",
+  "Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.": "Mỗi vòng là bán kính đường thẳng quanh một cơ sở, đặt theo từng khu vực — bữa ăn trong thành phố bên trong vòng không được thanh toán.",
+  "{km} km radius": "bán kính {km} km",
+  "In-town radius": "Bán kính trong thành phố",
+  "A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.": "Đường thẳng từ mỗi cơ sở, 1–500 km. Vòng trên mọi bản đồ và phần kiểm tra của biểu mẫu áp dụng ngay khi lưu.",
+  "GPS meal allowance rules saved": "Đã lưu quy định phụ cấp ăn GPS",
+  "Enter a radius from 1 to 500 km": "Nhập bán kính từ 1 đến 500 km"
 });

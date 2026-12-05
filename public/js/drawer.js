@@ -350,7 +350,7 @@ function wireSiteChecks(c, box) {
       title: t('Check the site pin'),
       intro: t('Registered by {name}. Move the pin if it isn’t on the site, then save — that verifies it.', { name: r.proposed_by || t('the claimant') }),
       site: site || { id, db_no: String(line.site || '').replace(/\D/g, ''), name: r.name, lat: r.lat, lng: r.lng },
-      base: line.base, minKm: mgRules().minKm, sites,
+      base: line.base, minKm: c.min_km || mgRules().minKm, sites,
       saveLabel: t('Save & verify'),
       onSave: async (v) => {
         const cur = site || {};
@@ -744,7 +744,7 @@ function mealBody(c) {
     <div id="drawerLines"></div>
     ${mapped ? `<div class="section-label">${esc(t('Each day’s customer site'))}</div>
       <div class="d-map map-box" id="drawerMap"><p class="map-msg">${esc(t('Loading map…'))}</p></div>
-      <p class="map-key"><span class="map-key-ring" aria-hidden="true"></span>${withRadius(t('The base and its {min} km {radius}', { min: mgRules().minKm }))}
+      <p class="map-key"><span class="map-key-ring" aria-hidden="true"></span>${withRadius(t('The base and its {min} km {radius}', { min: c.min_km || mgRules().minKm }))}
         <span class="map-key-pin" aria-hidden="true"></span>${esc(t('Numbered in the order of the lines above'))}</p>` : ''}`;
 }
 // The GPS claim map (js/map.js): each base on the claim's lines with its ring,
@@ -754,7 +754,7 @@ async function drawGpsClaimMap(c) {
   if (!el) return;
   const map = await makeMap(el);
   if (!map) return;
-  const km = mgRules().minKm;
+  const km = c.min_km || mgRules().minKm;
   const lines = (c.lines || []).filter(gpsLinePoint);
   const bases = new Map();
   for (const l of lines) if (l.base) bases.set(`${l.base.lat},${l.base.lng}`, l.base);

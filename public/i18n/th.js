@@ -1845,5 +1845,11 @@ I18N.addDict('th', {
   "Type a street, area or landmark and press Search — or paste a Google Maps link or coordinates to jump straight there.": "พิมพ์ชื่อถนน ย่าน หรือจุดสังเกต แล้วกด ค้นหา — หรือวางลิงก์ Google Maps หรือพิกัดเพื่อไปที่นั่นทันที",
   "The pin’s coordinates and how far it is from the base, in a straight line.": "พิกัดของหมุดและระยะห่างจากฐานเป็นเส้นตรง",
   "The DB number, if the customer has one, and the name you know them by.": "หมายเลข DB หากลูกค้ามี และชื่อที่คุณใช้เรียก",
-  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "สถานที่ที่ช่างเทคนิคลงทะเบียนจะเป็น “ยังไม่ยืนยัน” จนกว่าผู้จัดการจะตรวจหมุด — ระหว่างนั้นคำขอเบิกจะยังอนุมัติไม่ได้"
+  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "สถานที่ที่ช่างเทคนิคลงทะเบียนจะเป็น “ยังไม่ยืนยัน” จนกว่าผู้จัดการจะตรวจหมุด — ระหว่างนั้นคำขอเบิกจะยังอนุมัติไม่ได้",
+  "Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.": "วงกลมแต่ละวงคือรัศมีเส้นตรงรอบฐาน ตั้งค่าแยกตามภูมิภาค — ค่าอาหารในเมืองภายในวงนี้เบิกไม่ได้",
+  "{km} km radius": "รัศมี {km} กม.",
+  "In-town radius": "รัศมีในเมือง",
+  "A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.": "เส้นตรงจากแต่ละฐาน 1–500 กม. วงบนทุกแผนที่และการตรวจในแบบฟอร์มจะเปลี่ยนตามทันทีที่บันทึก",
+  "GPS meal allowance rules saved": "บันทึกกฎค่าอาหาร GPS แล้ว",
+  "Enter a radius from 1 to 500 km": "กรุณาระบุรัศมี 1 ถึง 500 กม."
 });

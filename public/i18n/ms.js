@@ -1868,5 +1868,11 @@ I18N.addDict('ms', {
   "Type a street, area or landmark and press Search — or paste a Google Maps link or coordinates to jump straight there.": "Taip nama jalan, kawasan atau mercu tanda dan tekan Cari — atau tampal pautan Google Maps atau koordinat untuk terus ke sana.",
   "The pin’s coordinates and how far it is from the base, in a straight line.": "Koordinat pin dan jaraknya dari pangkalan, dalam garis lurus.",
   "The DB number, if the customer has one, and the name you know them by.": "Nombor DB, jika pelanggan ada, dan nama yang anda kenali.",
-  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Lokasi yang didaftarkan oleh juruteknik kekal “Belum disahkan” sehingga pengurus menyemak pinnya — sebelum itu tuntutan tidak boleh diluluskan."
+  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Lokasi yang didaftarkan oleh juruteknik kekal “Belum disahkan” sehingga pengurus menyemak pinnya — sebelum itu tuntutan tidak boleh diluluskan.",
+  "Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.": "Setiap bulatan ialah radius garis lurus di sekeliling base, ditetapkan mengikut wilayah — makan dalam kawasan bandar di dalamnya tidak boleh dituntut.",
+  "{km} km radius": "radius {km} km",
+  "In-town radius": "Radius dalam kawasan bandar",
+  "A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.": "Garis lurus dari setiap base, 1–500 km. Bulatan pada setiap peta dan semakan borang mengikutinya sebaik sahaja disimpan.",
+  "GPS meal allowance rules saved": "Peraturan elaun makan GPS disimpan",
+  "Enter a radius from 1 to 500 km": "Masukkan radius dari 1 hingga 500 km"
 });

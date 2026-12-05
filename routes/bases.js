@@ -10,7 +10,8 @@ const { requireAuth, requireCap } = require('../lib/auth');
 const { ah, asIntArray, intArrayLiteral } = require('../lib/util');
 const { userCan } = require('../lib/permissions');
 const { resolveLookupRegion, seesAllRegions, resolveSettingsReadRegion, namesOtherRegion, OTHER_REGION_ERROR } = require('../lib/settings');
-const { parseBaseInput, RULES } = require('../lib/meal-gps');
+const { parseBaseInput, mealGpsRules } = require('../lib/meal-gps');
+const { loadAppSettings } = require('../lib/settings');
 
 const router = express.Router();
 
@@ -33,8 +34,12 @@ router.get('/api/bases', requireAuth, ah(async (req, res) => {
   const region = await resolveSettingsReadRegion(req.user, req.query.region);
   if (region === null) return res.status(400).json({ error: 'Invalid region' });
   const rows = await q(`SELECT * FROM bases ${region ? 'WHERE region = $1' : ''} ORDER BY lower(name)`, region ? [region] : []);
-  // min_km: the radius the map draws around each base.
-  const out = { region, bases: rows.map(baseRow), min_km: RULES.minKm };
+  // min_km: the radius the map draws around each base — its region's setting
+  // (Settings → GPS meal allowance). The top-level one is the region asked for,
+  // or the viewer's own when listing every region.
+  const settings = await loadAppSettings();
+  const kmFor = (r) => mealGpsRules(settings, r).minKm;
+  const out = { region, bases: rows.map(b => ({ ...baseRow(b), min_km: kmFor(b.region) })), min_km: kmFor(region || req.user.region) };
   if (req.query.manage === '1' && userCan(req.user, 'manage_settings') && region) {
     const accounts = await q(
       `SELECT id, full_name, username, department, position, base_id, base_name, base_lat

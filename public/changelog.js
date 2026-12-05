@@ -28,6 +28,21 @@
 window.CHANGELOG_AUDIENCES = ['claim', 'meal', 'advance', 'pay', 'export', 'view_all', 'accounts', 'settings', 'insights', 'superadmin'];
 window.CHANGELOG = [
   {
+    id: '2026-12-05.1',
+    date: '2026-12-05',
+    items: [
+      { kind: 'improved', audience: ['settings'], text: {
+        en: 'Settings → GPS meal allowance: the in-town radius (30 km until now) can now be set per region, next to the daily limits. The GPS meal form, the Bases map and the claim map all draw and check the new radius as soon as it’s saved.',
+        id: 'Pengaturan → Uang makan GPS: radius dalam kota (selama ini 30 km) kini bisa diatur per region, di samping batas harian. Formulir uang makan GPS, peta Base, dan peta klaim langsung menggambar dan memeriksa radius baru begitu disimpan.',
+        ms: 'Tetapan → Elaun makan GPS: radius dalam kawasan bandar (30 km setakat ini) kini boleh ditetapkan mengikut wilayah, di sebelah had harian. Borang elaun makan GPS, peta Base dan peta tuntutan terus melukis dan menyemak radius baharu sebaik sahaja disimpan.',
+        th: 'การตั้งค่า → ค่าอาหาร GPS: รัศมีในเมือง (เดิม 30 กม.) ตั้งค่าแยกตามภูมิภาคได้แล้ว ข้างวงเงินรายวัน แบบฟอร์มค่าอาหาร GPS แผนที่ฐาน และแผนที่ในคำขอเบิก จะวาดและตรวจด้วยรัศมีใหม่ทันทีที่บันทึก',
+        vi: 'Cài đặt → Phụ cấp ăn GPS: bán kính trong thành phố (trước nay là 30 km) giờ có thể đặt theo từng khu vực, cạnh hạn mức mỗi ngày. Biểu mẫu phụ cấp ăn GPS, bản đồ cơ sở và bản đồ yêu cầu đều vẽ và kiểm tra theo bán kính mới ngay khi lưu.',
+        km: 'ការកំណត់ → ប្រាក់អាហារ GPS៖ កាំក្នុងក្រុង (រហូតមកដល់ពេលនេះ 30 គ.ម) ឥឡូវអាចកំណត់តាមតំបន់ នៅជាប់នឹងកម្រិតប្រចាំថ្ងៃ។ ទម្រង់ប្រាក់អាហារ GPS ផែនទីមូលដ្ឋាន និងផែនទីសំណើ គូរ និងពិនិត្យតាមកាំថ្មីភ្លាមៗពេលរក្សាទុក។',
+        fil: 'Settings → GPS meal allowance: ang in-town radius (30 km hanggang ngayon) ay maitatakda na bawat rehiyon, katabi ng mga arawang limit. Ang GPS meal form, ang Bases map at ang mapa ng claim ay agad gumuguhit at sumusuri gamit ang bagong radius kapag na-save.'
+      } }
+    ]
+  },
+  {
     id: '2026-11-27.1',
     date: '2026-11-27',
     items: [

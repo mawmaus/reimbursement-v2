@@ -1845,5 +1845,11 @@ I18N.addDict('km', {
   "Type a street, area or landmark and press Search — or paste a Google Maps link or coordinates to jump straight there.": "វាយផ្លូវ តំបន់ ឬកន្លែងសម្គាល់ ហើយចុច ស្វែងរក — ឬបិទភ្ជាប់តំណ Google Maps ឬកូអរដោនេ ដើម្បីទៅដល់ភ្លាម។",
   "The pin’s coordinates and how far it is from the base, in a straight line.": "កូអរដោនេរបស់ម្ជុល និងចម្ងាយពីមូលដ្ឋាន ជាបន្ទាត់ត្រង់។",
   "The DB number, if the customer has one, and the name you know them by.": "លេខ DB ប្រសិនបើអតិថិជនមាន និងឈ្មោះដែលអ្នកស្គាល់។",
-  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "ទីតាំងដែលអ្នកបច្ចេកទេសចុះឈ្មោះ នៅតែ “មិនទាន់ផ្ទៀងផ្ទាត់” រហូតដល់អ្នកគ្រប់គ្រងពិនិត្យម្ជុល — មុននោះ សំណើមិនអាចអនុម័តបានទេ។"
+  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "ទីតាំងដែលអ្នកបច្ចេកទេសចុះឈ្មោះ នៅតែ “មិនទាន់ផ្ទៀងផ្ទាត់” រហូតដល់អ្នកគ្រប់គ្រងពិនិត្យម្ជុល — មុននោះ សំណើមិនអាចអនុម័តបានទេ។",
+  "Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.": "រង្វង់នីមួយៗគឺជាកាំបន្ទាត់ត្រង់ជុំវិញមូលដ្ឋាន កំណត់តាមតំបន់ — អាហារក្នុងក្រុងនៅខាងក្នុងវាមិនអាចទាមទារបានទេ។",
+  "{km} km radius": "កាំ {km} គ.ម",
+  "In-town radius": "កាំក្នុងក្រុង",
+  "A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.": "បន្ទាត់ត្រង់ពីមូលដ្ឋាននីមួយៗ 1–500 គ.ម។ រង្វង់លើផែនទីទាំងអស់ និងការពិនិត្យក្នុងទម្រង់ អនុវត្តតាមភ្លាមៗពេលរក្សាទុក។",
+  "GPS meal allowance rules saved": "បានរក្សាទុកច្បាប់ប្រាក់អាហារ GPS",
+  "Enter a radius from 1 to 500 km": "បញ្ចូលកាំពី 1 ដល់ 500 គ.ម"
 });

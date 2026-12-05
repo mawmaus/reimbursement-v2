@@ -1845,5 +1845,11 @@ I18N.addDict('fil', {
   "Type a street, area or landmark and press Search — or paste a Google Maps link or coordinates to jump straight there.": "Mag-type ng kalye, lugar o landmark at pindutin ang Maghanap — o i-paste ang link ng Google Maps o coordinates para direktang pumunta roon.",
   "The pin’s coordinates and how far it is from the base, in a straight line.": "Ang coordinates ng pin at kung gaano kalayo ito sa base, sa tuwid na linya.",
   "The DB number, if the customer has one, and the name you know them by.": "Ang DB number, kung mayroon ang customer, at ang pangalang kilala mo sila.",
-  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Mananatiling “Hindi pa na-verify” ang site na inirehistro ng technician hanggang suriin ng manager ang pin — hanggang doon, hindi maaaprubahan ang claim."
+  "A site a technician registers stays “Not verified” until a manager checks its pin — until then the claim can’t be approved.": "Mananatiling “Hindi pa na-verify” ang site na inirehistro ng technician hanggang suriin ng manager ang pin — hanggang doon, hindi maaaprubahan ang claim.",
+  "Each ring is the straight-line radius around a base, set per region — in-town meals inside it can’t be claimed.": "Bawat bilog ay ang tuwid na radius sa paligid ng isang base, nakatakda bawat rehiyon — hindi maki-claim ang in-town na pagkain sa loob nito.",
+  "{km} km radius": "{km} km na radius",
+  "In-town radius": "Radius sa loob ng bayan",
+  "A straight line from each base, 1–500 km. Every map’s ring and the form’s check follow it as soon as it’s saved.": "Tuwid na linya mula sa bawat base, 1–500 km. Sinusunod ito agad ng bilog sa bawat mapa at ng pagsusuri sa form kapag na-save.",
+  "GPS meal allowance rules saved": "Na-save ang mga patakaran ng GPS meal allowance",
+  "Enter a radius from 1 to 500 km": "Maglagay ng radius mula 1 hanggang 500 km"
 });

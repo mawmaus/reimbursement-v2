@@ -207,3 +207,28 @@ test('the out-of-town cap follows the region setting too', async (t) => {
   assert.equal(saved.json.rules.outOfTownCapCents, 15000000);
   assert.equal((await call(99, 'PUT', '/api/meal-gps-settings', { region: 'Indonesia', outOfTownCap: 0 })).status, 400);
 });
+
+test('the in-town radius is set per region: it moves the line check, and bad values never overwrite it', async (t) => {
+  const settings = { meal_gps_by_region: JSON.stringify({ Indonesia: { minKm: 5 }, Thailand: { minKm: 0 } }) };
+  const rules = mealGpsRules(settings, 'Indonesia');
+  assert.equal(rules.minKm, 5);
+  assert.equal(mealGpsRules(settings, 'Thailand').minKm, 30, 'an invalid stored radius falls back to the default');
+  // Kemang (~8 km) is refused at 30 km but claimable at 5 km; Bogor (~47 km) is refused at 50 km.
+  assert.equal(normaliseGpsLines([line({ site: 'DB 500333' })], BASE, 'IDR', { sites: SITES, rules }).error, undefined);
+  assert.match(normaliseGpsLines([line()], BASE, 'IDR', { sites: SITES, rules: { ...rules, minKm: 50 } }).error, /within 50 km can't be claimed/);
+  state.settings.role_permissions = { admin: { manage_settings: true } };
+  await require('../lib/settings').loadAppSettings({ fresh: true });
+  state.users.set(99, account({ id: 99, role: 'admin' }));
+  await serve(t);
+  assert.equal((await call(CLAIMANT, 'PUT', '/api/meal-gps-settings', { minKm: 10 })).status, 403);
+  const saved = await call(99, 'PUT', '/api/meal-gps-settings', { region: 'Indonesia', minKm: '12,5' });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.json.rules.minKm, 12.5);
+  for (const km of [0, 0.5, 501, 'abc', '']) {
+    assert.equal((await call(99, 'PUT', '/api/meal-gps-settings', { region: 'Indonesia', minKm: km })).status, 400, `rejects ${km}`);
+  }
+  assert.equal((await call(99, 'PUT', '/api/meal-gps-settings', { region: 'Indonesia', inTownCap: 45000 })).json.rules.minKm, 12.5, 'saving a cap keeps the radius');
+  const bases = await call(CLAIMANT, 'GET', '/api/bases');
+  assert.equal(bases.status, 200);
+  assert.equal(bases.json.min_km, 12.5);
+});
