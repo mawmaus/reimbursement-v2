@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "npm test && npm run check:i18n && node scripts/stamp-assets.js --minify",
+  "buildCommand": "npm test && npm run check:i18n && node scripts/stamp-assets.js --minify && node scripts/close-site.js",
   "outputDirectory": "public",
   "redirects": [
     {

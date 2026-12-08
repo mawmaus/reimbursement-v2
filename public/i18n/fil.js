@@ -5,6 +5,7 @@
 // I18N.addDict. Add a key here whenever a new t('…') string is added.
 I18N.addDict('fil', {
   // Regional currency validation
+  "The portal is closed for a major update. Further announcement: December 9, 2026, 3:00 PM.": "Sarado ang portal para sa malaking update. Susunod na anunsyo: Disyembre 9, 2026, 3:00 PM.",
   "This claim uses a different currency from your approval limit.": "Iba ang currency ng claim na ito sa currency ng iyong limitasyon sa pag-apruba.",
   "Your claim currency has changed. Refresh the page before submitting.": "Nagbago ang currency ng iyong claim. I-refresh ang pahina bago magsumite.",
   // Per-line approval

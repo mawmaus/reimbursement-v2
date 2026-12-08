@@ -1,2 +1,3 @@
 'use strict';
-module.exports = require('../app');
+const { CLOSED, closedHandler } = require('../lib/closed');
+module.exports = CLOSED ? closedHandler : require('../app');
