@@ -5,7 +5,7 @@
 // I18N.addDict. Add a key here whenever a new t('…') string is added.
 I18N.addDict('km', {
   // Regional currency validation
-  "The portal is closed for a major update. Further announcement: December 9, 2026, 3:00 PM.": "វិបផតថលត្រូវបានបិទសម្រាប់បច្ចុប្បន្នភាពធំ។ សេចក្តីជូនដំណឹងបន្ថែម៖ ថ្ងៃទី 9 ខែធ្នូ ឆ្នាំ 2026 ម៉ោង 3:00 រសៀល។",
+  "This website has been deactivated. Please use the new portal: https://clapacportal.com": "គេហទំព័រនេះត្រូវបានបិទដំណើរការ។ សូមប្រើវិបផតថលថ្មី៖ https://clapacportal.com",
   "This claim uses a different currency from your approval limit.": "រូបិយប័ណ្ណនៃការទាមទារនេះខុសពីរូបិយប័ណ្ណនៃដែនកំណត់អនុម័តរបស់អ្នក។",
   "Your claim currency has changed. Refresh the page before submitting.": "រូបិយប័ណ្ណនៃការទាមទាររបស់អ្នកបានផ្លាស់ប្ដូរ។ សូមផ្ទុកទំព័រឡើងវិញមុនពេលដាក់ស្នើ។",
   // Per-line approval

@@ -4,10 +4,9 @@
   "outputDirectory": "public",
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "reimbursement-mawan.vercel.app" }],
-      "destination": "https://clapac-internalportal.vercel.app/$1",
-      "statusCode": 308
+      "source": "/((?!api/).*)",
+      "destination": "https://clapacportal.com/",
+      "statusCode": 307
     }
   ],
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],

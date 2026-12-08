@@ -5,7 +5,7 @@
 // I18N.addDict. Add a key here whenever a new t('…') string is added.
 I18N.addDict('vi', {
   // Regional currency validation
-  "The portal is closed for a major update. Further announcement: December 9, 2026, 3:00 PM.": "Cổng thông tin tạm đóng để cập nhật lớn. Thông báo tiếp theo: 15:00 ngày 9 tháng 12 năm 2026.",
+  "This website has been deactivated. Please use the new portal: https://clapacportal.com": "Trang web này đã ngừng hoạt động. Vui lòng dùng cổng thông tin mới: https://clapacportal.com",
   "This claim uses a different currency from your approval limit.": "Yêu cầu này dùng đơn vị tiền tệ khác với hạn mức phê duyệt của bạn.",
   "Your claim currency has changed. Refresh the page before submitting.": "Đơn vị tiền tệ của yêu cầu đã thay đổi. Hãy tải lại trang trước khi gửi.",
   // Per-line approval

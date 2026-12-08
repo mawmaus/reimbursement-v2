@@ -5,7 +5,7 @@
 // I18N.addDict. Add a key here whenever a new t('…') string is added.
 I18N.addDict('th', {
   // Regional currency validation
-  "The portal is closed for a major update. Further announcement: December 9, 2026, 3:00 PM.": "พอร์ทัลปิดเพื่ออัปเดตครั้งใหญ่ ประกาศเพิ่มเติม: 9 ธันวาคม 2026 เวลา 15:00 น.",
+  "This website has been deactivated. Please use the new portal: https://clapacportal.com": "เว็บไซต์นี้ปิดใช้งานแล้ว กรุณาใช้พอร์ทัลใหม่: https://clapacportal.com",
   "This claim uses a different currency from your approval limit.": "สกุลเงินของเคลมนี้ต่างจากสกุลเงินของวงเงินอนุมัติของคุณ",
   "Your claim currency has changed. Refresh the page before submitting.": "สกุลเงินของเคลมเปลี่ยนแล้ว โปรดโหลดหน้าใหม่ก่อนส่ง",
   // Per-line approval
